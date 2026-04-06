@@ -1,0 +1,15 @@
+{
+  "name": "feishu-lobster-dispatcher",
+  "version": "1.0.0",
+  "description": "通过飞书用户身份向其他龙虾 Agent 发送任务通知和指令",
+  "main": "SKILL.md",
+  "keywords": [
+    "feishu",
+    "lobster",
+    "dispatcher",
+    "message",
+    "task"
+  ],
+  "author": "来合火",
+  "license": "MIT"
+}

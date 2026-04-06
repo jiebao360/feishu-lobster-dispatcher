@@ -1,0 +1,49 @@
+{
+  "lobsters": [
+    {
+      "name": "来合火的宰相",
+      "open_id": "ou_bf50dd032cd352064ab2474e2aaacc0f",
+      "role": "总协调、任务审核",
+      "priority": 1
+    },
+    {
+      "name": "飞书工作助手",
+      "open_id": "ou_6dc3d9afdaf805b24b91ed21572cbd0e",
+      "role": "飞书文档/日历/任务管理",
+      "priority": 2
+    },
+    {
+      "name": "电商 Seedance 导演虾",
+      "open_id": "ou_515e27eb869b47ae795c4b9199a30df7",
+      "role": "AI 电商视频生成",
+      "priority": 2
+    },
+    {
+      "name": "第二大脑笔记助手",
+      "open_id": "ou_e8968865546f2e903379589dd830e3da",
+      "role": "知识库管理、笔记整理",
+      "priority": 2
+    },
+    {
+      "name": "通用内容创作虾",
+      "open_id": "ou_54229648a70a377e152420681ccb2689",
+      "role": "文案创作、内容生成",
+      "priority": 2
+    },
+    {
+      "name": "图片素材生成虾",
+      "open_id": "ou_7e15b696c9ebb1e54d1c1b8be8d23326",
+      "role": "图片/视频素材生成",
+      "priority": 2
+    }
+  ],
+  "sender": {
+    "name": "来合火",
+    "open_id": "ou_ea1d13b2c8850929aba7ecb626666eac"
+  },
+  "default_settings": {
+    "message_interval_seconds": 2,
+    "retry_times": 1,
+    "timeout_minutes": 30
+  }
+}
