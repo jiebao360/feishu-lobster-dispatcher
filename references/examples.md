@@ -1,5 +1,79 @@
 # 使用示例
 
+## 示例 0：任务完成后通知飞书工作助手
+
+**场景**：收到龙虾的任务完成消息后，通知飞书工作助手生成汇总文档
+
+**代码**：
+```python
+import json
+
+# 收到龙虾完成消息后
+completed_task = {
+    "task_id": "TASK-20260406-004",
+    "lobster_name": "通用内容创作虾",
+    "deliverables": [
+        "朋友圈文案 -20260406.md",
+        "配图_3 张.png"
+    ],
+    "feishu_doc_link": "https://www.feishu.cn/docs/xxx",
+    "feishu_drive_link": "https://www.feishu.cn/drive/xxx"
+}
+
+# 通知飞书工作助手
+feishu_im_user_message(
+    action="send",
+    msg_type="text",
+    receive_id_type="open_id",
+    receive_id="ou_6dc3d9afdaf805b24b91ed21572cbd0e",  # 飞书工作助手
+    content=json.dumps({
+        "text": f"""📝 生成任务汇总文档通知
+
+【任务批次】BATCH-20260406-001
+【完成龙虾】{completed_task['lobster_name']}
+【任务编号】{completed_task['task_id']}
+
+【交付物清单】
+- {chr(10).join(['- ' + d for d in completed_task['deliverables']])}
+
+【飞书链接】
+- 文档：{completed_task['feishu_doc_link']}
+- 云盘：{completed_task['feishu_drive_link']}
+
+---
+请立即执行：
+1. 生成任务汇总飞书文档
+   - 标题：《2026-04-06 任务执行报告》
+   - 包含：任务完成情况 + 交付物链接
+   
+2. 更新飞书多维表格
+   - 表格：HxULbN8KTaIkCxsTmvYcg4ldnhh
+   - 更新状态为 ✅已完成
+   - 填入完成时间和产出链接
+   
+3. 归档交付物到飞书云盘
+   - 创建文件夹：2026-04-06/任务交付
+   - 上传所有文件
+
+4. 通知宰相审核
+   - 发送文档链接给宰相
+   - 等待审核确认
+
+📩 发送者：来合火"""
+    })
+)
+
+print("✅ 已通知飞书工作助手生成文档")
+```
+
+**预期结果**：
+- 飞书工作助手收到通知
+- 创建飞书汇总文档
+- 更新多维表格状态
+- 归档文件到云盘
+
+---
+
 ## 示例 1：通知单只龙虾
 
 **场景**：让飞书工作助手整理今天的会议纪要
@@ -250,3 +324,8 @@ for lobster in lobsters:
    - 发送失败重试 1 次
    - 仍失败则标记并报告
    - 不阻塞其他龙虾通知
+
+5. **任务完成后**：
+   - 收到完成消息立即通知飞书工作助手
+   - 确保文档生成和表格更新
+   - 形成完整闭环
